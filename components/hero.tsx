@@ -102,7 +102,7 @@ export function Hero() {
                 />
               </a>
               <a
-                href="https://www.instagram.com/silentra.dev/"
+                href="https://www.instagram.com/silentra.barbers/"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-5 py-3 text-sm font-medium text-white transition hover:border-white/20 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 sm:px-6"
