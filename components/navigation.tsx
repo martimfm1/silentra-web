@@ -328,7 +328,7 @@ export function Navigation() {
                     <span className="mt-1 text-[8px] uppercase tracking-[0.22em] text-[#666]">Think · Design · Build</span>
                   </div>
 
-                  {navItems.map((item, index) => {
+                  {navItems.map((item) => {
                     const Icon = item.icon;
                     return (
                       <a
@@ -362,7 +362,7 @@ export function Navigation() {
                 </div>
 
                 <div className="grid w-full grid-cols-2 gap-3 md:hidden">
-                  {navItems.map((item, index) => {
+                  {navItems.map((item) => {
                     const Icon = item.icon;
                     return (
                       <a
