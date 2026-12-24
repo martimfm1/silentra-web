@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 export const SITE_URL = "https://www.silentra.me";
 
 export const organizationJsonLd = {
