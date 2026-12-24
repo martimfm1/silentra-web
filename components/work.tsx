@@ -121,7 +121,7 @@ export function Work() {
               <motion.div
                 whileHover={{ scale: 1.03 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="relative min-h-[225px] overflow-hidden rounded-xl border border-white/[0.06] bg-[#090909] sm:min-h-[250px]"
+                className="relative aspect-[1900/983] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#090909]"
               >
                 <Image
                   src={project.image}
