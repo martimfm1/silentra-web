@@ -95,7 +95,7 @@ export const copy = {
       about: "Sobre",
       contact: "Contacto",
       talk: "Falar connosco",
-      instagram: "Instagram @silentra.dev",
+      instagram: "Instagram @silentra.barbers",
     },
     hero: {
       badge: "Websites · Apps · Software",
@@ -108,7 +108,7 @@ export const copy = {
       ),
       body: "Websites, lojas online e software à medida para negócios reais — rápidos, claros e feitos para gerar contactos ou vendas.",
       contact: "Falar connosco",
-      instagram: "Instagram @silentra.dev",
+      instagram: "Instagram @silentra.barbers",
       stats: [
         ["100%", "feito à medida"],
         ["Mobile", "desde o início"],
@@ -283,7 +283,7 @@ export const copy = {
       about: "About",
       contact: "Contact",
       talk: "Let's talk",
-      instagram: "Instagram @silentra.dev",
+      instagram: "Instagram @silentra.barbers",
     },
     hero: {
       badge: "Websites · Apps · Software",
@@ -296,7 +296,7 @@ export const copy = {
       ),
       body: "Websites, online stores and custom software for real businesses — fast, clear and built to generate enquiries or sales.",
       contact: "Let's talk",
-      instagram: "Instagram @silentra.dev",
+      instagram: "Instagram @silentra.barbers",
       stats: [
         ["100%", "made to fit"],
         ["Mobile", "from day one"],
