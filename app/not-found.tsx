@@ -33,7 +33,7 @@ export default function NotFound() {
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[#999]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#888]" />
-              { "SIGNAL NOT FOUND" }
+              SIGNAL NOT FOUND
             </p>
             <div className="relative">
               <p
