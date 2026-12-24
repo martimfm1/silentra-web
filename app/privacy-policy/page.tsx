@@ -1,81 +1,99 @@
+import type { Metadata } from "next";
 import PrivacyArticleClient from "./ArticleClient";
 import BackButton from "../../components/BackButton";
 
-export const metadata = {
-  title: "Privacy Policy",
+export const metadata: Metadata = {
+  title: "Política de Privacidade | Silentra",
+  description: "Como a Silentra trata dados pessoais e utiliza serviços técnicos no website.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 const toc = [
-  { id: "overview", label: "Overview" },
-  { id: "information", label: "Information We Collect" },
-  { id: "use", label: "How We Use Information" },
-  { id: "third-party", label: "Third-Party Services" },
-  { id: "choices", label: "Your Choices" },
-  { id: "contact", label: "Contact" },
+  { id: "responsavel", label: "Responsável" },
+  { id: "dados", label: "Dados tratados" },
+  { id: "finalidades", label: "Finalidades" },
+  { id: "medicao", label: "Medição e armazenamento" },
+  { id: "partilha", label: "Fornecedores externos" },
+  { id: "conservacao", label: "Conservação" },
+  { id: "direitos", label: "Os teus direitos" },
+  { id: "seguranca", label: "Segurança" },
+  { id: "alteracoes", label: "Atualizações" },
 ];
 
 export default function PrivacyPolicy() {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-24 lg:px-8 lg:pl-52">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-6 focus:left-6 bg-[#0b1220] px-3 py-2 rounded-md text-sm text-[#b8b8b8]"
-      >
-        Pular para o conteúdo
-      </a>
-
-      <div className="mb-6 flex justify-end">
+    <main className="mx-auto min-h-screen max-w-7xl px-4 pb-20 pt-24 sm:px-6 lg:px-8">
+      <div className="mb-8 flex items-center justify-between gap-4">
+        <div>
+          <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[#666]">
+            SILENTRA / LEGAL / 01
+          </p>
+          <h1 className="text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
+            Política de privacidade
+          </h1>
+          <p className="mt-2 text-sm text-[#777]">Última atualização: 24 de dezembro de 2026</p>
+        </div>
         <BackButton />
       </div>
 
-      <aside className="hidden lg:block fixed left-8 top-1/2 -translate-y-1/2 w-44">
-        <nav
-          role="navigation"
-          aria-label="Navegação da página"
-          className="rounded-xl border border-[rgba(255,255,255,0.04)] bg-[rgba(255,255,255,0.02)] p-4"
-        >
-          <p className="text-xs font-medium uppercase tracking-wide text-[#7a7a7a] mb-3">
-            On this page
-          </p>
-          <ul className="flex flex-col gap-2">
-            {toc.map((t) => (
-              <li key={t.id}>
-                <a
-                  href={`#${t.id}`}
-                  className="text-sm text-[#b8b8b8] hover:text-white transition focus:outline-none focus:ring-2 focus:ring-[#9ca3af] rounded-sm px-1"
-                >
-                  {t.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
-
-      <div className="grid grid-cols-1 gap-8">
-        <div id="main-content" className="col-span-1">
-          <div className="lg:hidden col-span-1">
-            <nav
-              className="rounded-md bg-[rgba(255,255,255,0.02)] p-3 mb-4"
-              aria-label="Navegação da página"
-            >
-              <label className="sr-only">On this page</label>
-              <div className="flex gap-2 overflow-x-auto">
-                {toc.map((t) => (
+      <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start">
+        <aside className="hidden lg:sticky lg:top-28 lg:block">
+          <nav
+            aria-label="Nesta página"
+            className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4"
+          >
+            <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.18em] text-[#666]">
+              Nesta página
+            </p>
+            <ul className="flex flex-col gap-3">
+              {toc.map((item, index) => (
+                <li key={item.id}>
                   <a
-                    key={t.id}
-                    href={`#${t.id}`}
-                    className="text-sm whitespace-nowrap text-[#b8b8b8] px-3 py-2 rounded-md bg-[rgba(255,255,255,0.01)] hover:bg-[rgba(255,255,255,0.03)] focus:outline-none focus:ring-2 focus:ring-[#9ca3af]"
+                    href={"#" + item.id}
+                    className="group flex items-center gap-3 text-xs text-[#777] transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                   >
-                    {t.label}
+                    <span className="font-mono text-[9px] tabular-nums text-[#555] group-hover:text-[#aaa]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {item.label}
                   </a>
-                ))}
-              </div>
-            </nav>
-          </div>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
 
+        <div>
+          <nav
+            aria-label="Secções da política"
+            className="mb-4 flex flex-wrap gap-2 lg:hidden"
+          >
+            {toc.map((item) => (
+              <a
+                key={item.id}
+                href={"#" + item.id}
+                className="rounded-full border border-white/10 bg-white/[0.025] px-3 py-2 text-[10px] text-[#999] transition hover:border-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
           <PrivacyArticleClient />
         </div>
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.07] pt-6 text-xs text-[#777]">
+        <a href="https://wa.me/351965671355" target="_blank" rel="noreferrer" className="transition hover:text-white">
+          WhatsApp
+        </a>
+        <a href="tel:+351965671355" className="transition hover:text-white">
+          +351 965 671 355
+        </a>
+        <a href="mailto:support@silentra.me" className="transition hover:text-white">
+          support@silentra.me
+        </a>
       </div>
     </main>
   );
