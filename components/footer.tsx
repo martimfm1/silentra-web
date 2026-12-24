@@ -55,7 +55,18 @@ export function Footer() {
       items: [
         ["Silentra for Barbers", "#work"],
         ["Lab Customs", "#work"],
-        [locale === "pt" ? "MoneyFlow" : "MoneyFlow", "#work"],
+        ["MoneyFlow", "#work"],
+      ],
+    },
+    {
+      category: t.contact,
+      items: [
+        ["WhatsApp", "https://wa.me/351965671355"],
+        [
+          locale === "pt" ? "Ligar: +351 965 671 355" : "Call: +351 965 671 355",
+          "tel:+351965671355",
+        ],
+        ["support@silentra.me", "mailto:support@silentra.me"],
       ],
     },
     {
@@ -66,12 +77,15 @@ export function Footer() {
       ],
     },
   ];
+
   const handleNav = (href: string) => {
     if (href.startsWith("#")) {
-      const el = document.querySelector(href);
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document
+        .querySelector(href)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
   return (
     <footer
       className="relative border-t border-white/[0.06] bg-white/[0.015]"
@@ -82,12 +96,12 @@ export function Footer() {
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent"
       />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,minmax(0,1fr))] lg:gap-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_repeat(5,minmax(0,1fr))] lg:gap-7">
           <div className="flex flex-col gap-5">
             <a
               href="#home"
-              onClick={(e) => {
-                e.preventDefault();
+              onClick={(event) => {
+                event.preventDefault();
                 handleNav("#home");
               }}
               className="inline-flex w-fit items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
@@ -122,6 +136,7 @@ export function Footer() {
               />
             </a>
           </div>
+
           {links.map(({ category, items }) => (
             <div key={category} className="flex flex-col gap-4">
               <h3 className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#666]">
@@ -132,15 +147,17 @@ export function Footer() {
                   <li key={label}>
                     <a
                       href={href}
+                      target={href.startsWith("https://") ? "_blank" : undefined}
+                      rel={href.startsWith("https://") ? "noreferrer" : undefined}
                       onClick={
                         href.startsWith("#")
-                          ? (e) => {
-                              e.preventDefault();
+                          ? (event) => {
+                              event.preventDefault();
                               handleNav(href);
                             }
                           : undefined
                       }
-                      className="text-sm text-[#777] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                      className="break-words text-sm text-[#777] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                     >
                       {label}
                     </a>
@@ -150,6 +167,7 @@ export function Footer() {
             </div>
           ))}
         </div>
+
         <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-[10px] text-[#555] sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} Silentra. {t.rights}
