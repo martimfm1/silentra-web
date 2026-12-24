@@ -132,7 +132,7 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, ease: "easeOut", delay: 0.15 }}
             style={{ y: logoY, scale: logoScale, rotate: logoRotate }}
-            className="flex justify-center lg:justify-end"
+            className="hidden justify-center sm:flex lg:justify-end"
           >
             <div className="relative">
               <div
