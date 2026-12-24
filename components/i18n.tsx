@@ -257,7 +257,8 @@ export const copy = {
       ),
       body: "Diz-nos o que precisas, mesmo que ainda não tenhas tudo definido. Respondemos, percebemos o problema e vemos contigo o melhor caminho.",
       email: "Enviar email",
-      instagram: "@silentra.dev",
+      whatsapp: "Falar pelo WhatsApp",
+      call: "Ligar",
       note: "Sem formulários longos. Sem complicar.",
     },
     footer: {
@@ -441,7 +442,8 @@ export const copy = {
       ),
       body: "Tell us what you need, even if you have not figured everything out yet. We listen, understand the problem and help find the best path.",
       email: "Send email",
-      instagram: "@silentra.dev",
+      whatsapp: "Chat on WhatsApp",
+      call: "Call",
       note: "No long forms. No unnecessary steps.",
     },
     footer: {
