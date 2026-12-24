@@ -73,7 +73,7 @@ export function Hero() {
               </span>
             </motion.div>
             <motion.div variants={itemVariants} className="space-y-3">
-              <h1 className="max-w-3xl text-balance text-[clamp(3.25rem,8vw,6.9rem)] font-semibold leading-[0.93] tracking-[-0.055em] text-white">
+              <h1 className="max-w-3xl text-balance text-[clamp(3.25rem,8vw,6.9rem)] font-semibold leading-[0.93] tracking-[-0.055em] text-white lg:text-[clamp(3.5rem,5.3vw,5.25rem)]">
                 {t.title}
               </h1>
               <p className="max-w-xl text-pretty text-base leading-7 text-[#8e8e8e] sm:text-lg sm:leading-8">
