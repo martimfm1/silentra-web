@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { JsonLd, organizationJsonLd } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,44 +17,49 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Silentra — Websites e software à medida",
-  description:
-    "A Silentra cria websites, landing pages, web apps e software à medida para negócios que querem vender mais, simplificar processos e crescer.",
   metadataBase: new URL("https://www.silentra.me"),
+  title: {
+    default: "Silentra — Websites, apps e software à medida",
+    template: "%s | Silentra",
+  },
+  description:
+    "A Silentra cria websites, landing pages, aplicações web, SaaS, automações e software à medida para negócios em qualquer parte do mundo. Projetos a partir de 75 €.",
   alternates: {
     canonical: "/",
   },
   keywords: [
     "Silentra",
-    "websites",
+    "criação de websites",
     "landing pages",
-    "web apps",
+    "desenvolvimento de aplicações web",
+    "SaaS",
+    "automações",
     "software à medida",
     "desenvolvimento web",
-    "UX UI",
-    "sites para empresas",
   ],
   authors: [{ name: "Silentra" }],
   openGraph: {
-    title: "Silentra — Websites e software à medida",
+    title: "Silentra — Websites, apps e software à medida",
     description:
-      "Websites, landing pages e software feitos à medida para negócios reais.",
+      "Websites, landing pages, aplicações web, SaaS e automações feitos à medida para negócios.",
     url: "https://www.silentra.me",
     siteName: "Silentra",
+    locale: "pt_PT",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Silentra — Websites e software à medida",
+        alt: "Silentra — Desenvolvimento digital à medida",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Silentra — Websites e software à medida",
-    description: "Websites, landing pages e software feitos à medida.",
+    title: "Silentra — Websites, apps e software à medida",
+    description:
+      "Websites, landing pages, aplicações web, SaaS e automações feitos à medida.",
     images: ["/og.png"],
   },
 };
@@ -71,6 +77,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
+        <JsonLd data={organizationJsonLd} />
         {children}
         <SpeedInsights />
       </body>

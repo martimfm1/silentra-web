@@ -17,15 +17,12 @@ type I18nContextValue = {
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
-
 const localeListeners = new Set<() => void>();
 
 function getInitialLocale(): Locale {
   if (typeof window === "undefined") return "pt";
-
   const stored = window.localStorage.getItem("silentra-locale");
   if (stored === "pt" || stored === "en") return stored;
-
   return window.navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
 }
 
@@ -98,21 +95,21 @@ export const copy = {
       instagram: "Instagram @silentra.barbers",
     },
     hero: {
-      badge: "Websites · Apps · Software",
+      badge: "Websites · Apps · SaaS · Automação",
       title: (
         <>
-          Tens a ideia.
+          Websites, apps e software
           <br />
-          <span>O resto é connosco.</span>
+          <span>à medida do teu negócio.</span>
         </>
       ),
-      body: "Websites, lojas online e software à medida para negócios reais — rápidos, claros e feitos para gerar contactos ou vendas.",
-      contact: "Falar connosco",
+      body: "Criamos websites, landing pages, aplicações web, SaaS e automações para negócios em qualquer parte do mundo. Projetos a partir de 75 €, com prazo típico de 3 dias — ajustado à complexidade.",
+      contact: "Falar sobre o meu projeto",
       instagram: "Instagram @silentra.barbers",
       stats: [
         ["100%", "feito à medida"],
         ["Mobile", "desde o início"],
-        ["Direct", "contacto simples"],
+        ["Global", "trabalho remoto"],
       ],
     },
     services: {
@@ -122,30 +119,12 @@ export const copy = {
       note: "Não sabes exatamente do que precisas?",
       link: "Explica-nos a ideia.",
       cards: [
-        [
-          "Websites",
-          "Sites rápidos e claros que mostram o teu negócio, explicam o que fazes e facilitam o contacto.",
-        ],
-        [
-          "Landing pages",
-          "Páginas feitas para uma ação: pedir contacto, marcar, comprar ou apresentar um serviço.",
-        ],
-        [
-          "Web apps",
-          "Ferramentas online para gerir clientes, reservas, dinheiro, equipas ou processos do dia a dia.",
-        ],
-        [
-          "SaaS",
-          "Produtos completos, desde a primeira ideia até à versão que os teus clientes podem usar.",
-        ],
-        [
-          "Automação & bots",
-          "Tarefas repetitivas passam a acontecer sozinhas, poupando tempo à tua equipa.",
-        ],
-        [
-          "Software à medida",
-          "Quando uma solução pronta não chega, construímos exatamente o que o teu negócio precisa.",
-        ],
+        ["Websites", "Sites rápidos e claros que mostram o teu negócio, explicam o que fazes e facilitam o contacto."],
+        ["Landing pages", "Páginas feitas para uma ação: pedir contacto, marcar, comprar ou apresentar um serviço."],
+        ["Web apps", "Ferramentas online para gerir clientes, reservas, dinheiro, equipas ou processos do dia a dia."],
+        ["SaaS", "Produtos completos, desde a primeira ideia até à versão que os teus clientes podem usar."],
+        ["Automação & bots", "Tarefas repetitivas passam a acontecer sozinhas, poupando tempo à tua equipa."],
+        ["Software à medida", "Quando uma solução pronta não chega, construímos exatamente o que o teu negócio precisa."],
       ],
     },
     work: {
@@ -158,21 +137,21 @@ export const copy = {
       body: "Projetos reais feitos para ter bom aspeto, funcionar bem no telemóvel e tornar o próximo passo óbvio.",
       more: "Ver mais no GitHub",
       categories: [
-        "Site para negócio",
+        "Plataforma SaaS",
         "Landing page",
-        "Site para negócio",
+        "Bot Discord",
         "Web app",
       ],
       descriptions: [
         "Plataforma SaaS completa para gestão de barbearias, desenvolvida para centralizar marcações, clientes, equipa e operação num único sistema. Inclui reservas online, agenda e disponibilidade, gestão de clientes, fidelização, automações, analytics e ferramentas de crescimento, com uma experiência simples para o cliente e controlo total para a barbearia.",
         "Website focado num negócio real, pensado para explicar rapidamente o serviço e transformar visitas em contactos.",
-        "Site visual para um estúdio de tattoo, feito para mostrar os trabalhos, transmitir o estilo do estúdio e facilitar o contacto.",
-        "Produto completo de gestão financeira pessoal, com dashboard, despesas recorrentes, objetivos e organização do dinheiro do dia a dia.",
+        "Bot de tickets para Discord, desenvolvido para organizar pedidos de suporte e facilitar a gestão de tickets dentro de um servidor.",
+        "Produto de gestão financeira pessoal com dashboard, despesas recorrentes, objetivos e organização do dinheiro do dia a dia.",
       ],
       tags: [
         ["Next.js", "UX/UI", "Conversão", "SEO"],
         ["Next.js", "Motion", "SEO", "UX/UI", "Landing Page"],
-        ["Next.js", "UX/UI", "Mobile", "Discord Bot", "Ticket System"],
+        ["Discord.js", "Bot", "Ticket System", "Automação"],
         ["Next.js", "TypeScript", "Supabase", "Web App", "Gestão Financeira"],
       ],
     },
@@ -185,26 +164,11 @@ export const copy = {
       ),
       body: "Tem de ser fácil de usar, rápido e levar as pessoas a fazer aquilo que procuras.",
       cards: [
-        [
-          "Feito à medida",
-          "Nada de modelos iguais para toda a gente. Construímos a solução de acordo com o teu negócio.",
-        ],
-        [
-          "Pensado para vender",
-          "Cada página tem um objetivo claro: explicar, gerar confiança e levar a pessoa ao próximo passo.",
-        ],
-        [
-          "Rápido",
-          "Sites leves e rápidos, pensados para funcionar bem tanto no computador como no telemóvel.",
-        ],
-        [
-          "Boa experiência",
-          "Informação fácil de encontrar, botões claros e menos passos desnecessários para o utilizador.",
-        ],
-        [
-          "Acompanhamento",
-          "Depois de publicar, continuamos disponíveis para corrigir, melhorar e acrescentar o que for preciso.",
-        ],
+        ["Feito à medida", "Nada de modelos iguais para toda a gente. Construímos a solução de acordo com o teu negócio."],
+        ["Pensado para vender", "Cada página tem um objetivo claro: explicar, gerar confiança e levar a pessoa ao próximo passo."],
+        ["Rápido", "Sites leves e rápidos, pensados para funcionar bem tanto no computador como no telemóvel."],
+        ["Boa experiência", "Informação fácil de encontrar, botões claros e menos passos desnecessários para o utilizador."],
+        ["Acompanhamento", "Depois de publicar, continuamos disponíveis para corrigir, melhorar e acrescentar o que for preciso."],
       ],
     },
     process: {
@@ -215,31 +179,11 @@ export const copy = {
         </>
       ),
       steps: [
-        [
-          "01",
-          "Falamos",
-          "Percebemos o teu negócio, o que precisas e o que queres conseguir.",
-        ],
-        [
-          "02",
-          "Planeamos",
-          "Definimos o que vai ser feito e qual é a forma mais simples de chegar ao resultado.",
-        ],
-        [
-          "03",
-          "Construímos",
-          "Tratamos do design e do desenvolvimento, com foco no que realmente vai ser usado.",
-        ],
-        [
-          "04",
-          "Publicamos",
-          "Colocamos tudo online e confirmamos que funciona como deve em computador e telemóvel.",
-        ],
-        [
-          "05",
-          "Continuamos",
-          "Depois do lançamento, continuamos disponíveis para melhorias, alterações e suporte.",
-        ],
+        ["01", "Falamos", "Percebemos o teu negócio, o que precisas e o que queres conseguir."],
+        ["02", "Planeamos", "Definimos o que vai ser feito e qual é a forma mais simples de chegar ao resultado."],
+        ["03", "Construímos", "Tratamos do design e do desenvolvimento, com foco no que realmente vai ser usado."],
+        ["04", "Publicamos", "Colocamos tudo online e confirmamos que funciona como deve em computador e telemóvel."],
+        ["05", "Continuamos", "Depois do lançamento, continuamos disponíveis para melhorias, alterações e suporte."],
       ],
     },
     tech: {
@@ -263,7 +207,7 @@ export const copy = {
     },
     footer: {
       description:
-        "Websites e software feitos à medida para negócios que querem vender, crescer e trabalhar melhor.",
+        "Websites, aplicações e software feitos à medida para negócios em qualquer parte do mundo.",
       company: "Empresa",
       services: "Serviços",
       projects: "Projetos",
@@ -286,21 +230,21 @@ export const copy = {
       instagram: "Instagram @silentra.barbers",
     },
     hero: {
-      badge: "Websites · Apps · Software",
+      badge: "Websites · Apps · SaaS · Automation",
       title: (
         <>
-          You have the idea.
+          Websites, apps and software
           <br />
-          <span>We build the rest.</span>
+          <span>built around your business.</span>
         </>
       ),
-      body: "Websites, online stores and custom software for real businesses — fast, clear and built to generate enquiries or sales.",
-      contact: "Let's talk",
+      body: "We build websites, landing pages, web apps, SaaS products and automations for businesses worldwide. Projects start at €75, with a typical 3-day timeframe depending on complexity.",
+      contact: "Talk about my project",
       instagram: "Instagram @silentra.barbers",
       stats: [
         ["100%", "made to fit"],
         ["Mobile", "from day one"],
-        ["Direct", "simple contact"],
+        ["Global", "remote delivery"],
       ],
     },
     services: {
@@ -310,30 +254,12 @@ export const copy = {
       note: "Not sure exactly what you need?",
       link: "Tell us the idea.",
       cards: [
-        [
-          "Websites",
-          "Fast, clear sites that show your business, explain what you do and make contact easy.",
-        ],
-        [
-          "Landing pages",
-          "Pages built for one action: get a lead, book, buy or present a service.",
-        ],
-        [
-          "Web apps",
-          "Online tools for managing customers, bookings, money, teams or day-to-day processes.",
-        ],
-        [
-          "SaaS",
-          "Complete products, from the first idea to a version your customers can actually use.",
-        ],
-        [
-          "Automation & bots",
-          "Repetitive tasks happen automatically, saving time for your team.",
-        ],
-        [
-          "Custom software",
-          "When off-the-shelf is not enough, we build exactly what your business needs.",
-        ],
+        ["Websites", "Fast, clear sites that show your business, explain what you do and make contact easy."],
+        ["Landing pages", "Pages built for one action: get a lead, book, buy or present a service."],
+        ["Web apps", "Online tools for managing customers, bookings, money, teams or day-to-day processes."],
+        ["SaaS", "Complete products, from the first idea to a version your customers can actually use."],
+        ["Automation & bots", "Repetitive tasks happen automatically, saving time for your team."],
+        ["Custom software", "When off-the-shelf is not enough, we build exactly what your business needs."],
       ],
     },
     work: {
@@ -346,21 +272,21 @@ export const copy = {
       body: "Real projects built to look right, work well on mobile and make the next step obvious.",
       more: "See more on GitHub",
       categories: [
-        "Business website",
+        "SaaS platform",
         "Landing page",
-        "Business website",
+        "Discord bot",
         "Web app",
       ],
       descriptions: [
-        "A comprehensive SaaS platform for barbershop management, designed to centralize appointments, clients, staff, and operations into a single system. It includes online booking, scheduling and availability management, client management, loyalty programs, automation, analytics, and growth tools—offering a seamless experience for clients and total control for the barbershop.",
+        "A SaaS platform for barbershop management, built to centralize appointments, clients, staff and daily operations. It includes online booking, scheduling, availability, client management, loyalty features, automations and analytics.",
         "A focused website for a real business, designed to explain the service quickly and turn visits into enquiries.",
-        "A visual-first tattoo studio site built to showcase the work, communicate the studio's style and make contact simple.",
-        "A complete personal finance product with dashboards, recurring expenses, goals and a cleaner way to manage everyday money.",
+        "A Discord ticket bot designed to organize support requests and make ticket management easier inside a server.",
+        "A personal finance product with a dashboard, recurring expenses, goals and tools to organize everyday money.",
       ],
       tags: [
         ["Next.js", "UX/UI", "Conversion", "SEO"],
         ["Next.js", "Motion", "SEO", "UX/UI", "Landing Page"],
-        ["Next.js", "UX/UI", "Mobile", "Discord Bot", "Ticket System"],
+        ["Discord.js", "Bot", "Ticket System", "Automation"],
         ["Next.js", "TypeScript", "Supabase", "Web App", "Personal Finance"],
       ],
     },
@@ -373,26 +299,11 @@ export const copy = {
       ),
       body: "It needs to be easy to use, fast and guide people to the action you actually want.",
       cards: [
-        [
-          "Made to fit",
-          "No one-size-fits-all templates. We build around your business and its needs.",
-        ],
-        [
-          "Built to sell",
-          "Every page has a clear job: explain, build trust and move people to the next step.",
-        ],
-        [
-          "Fast",
-          "Lightweight, fast sites designed to work well on both desktop and mobile.",
-        ],
-        [
-          "Good experience",
-          "Information is easy to find, buttons are clear and there are fewer unnecessary steps.",
-        ],
-        [
-          "Ongoing support",
-          "After launch, we stay available to fix, improve and add what you need.",
-        ],
+        ["Made to fit", "No one-size-fits-all templates. We build around your business and its needs."],
+        ["Built to sell", "Every page has a clear job: explain, build trust and move people to the next step."],
+        ["Fast", "Lightweight, fast sites designed to work well on both desktop and mobile."],
+        ["Good experience", "Information is easy to find, buttons are clear and there are fewer unnecessary steps."],
+        ["Ongoing support", "After launch, we stay available to fix, improve and add what you need."],
       ],
     },
     process: {
@@ -403,31 +314,11 @@ export const copy = {
         </>
       ),
       steps: [
-        [
-          "01",
-          "Talk",
-          "We understand your business, what you need and what you want to achieve.",
-        ],
-        [
-          "02",
-          "Plan",
-          "We define what needs to be built and the simplest way to reach the result.",
-        ],
-        [
-          "03",
-          "Build",
-          "We handle design and development with focus on what people will actually use.",
-        ],
-        [
-          "04",
-          "Launch",
-          "We put everything online and make sure it works properly on desktop and mobile.",
-        ],
-        [
-          "05",
-          "Stay close",
-          "After launch, we remain available for improvements, changes and support.",
-        ],
+        ["01", "Talk", "We understand your business, what you need and what you want to achieve."],
+        ["02", "Plan", "We define what needs to be built and the simplest way to reach the result."],
+        ["03", "Build", "We handle design and development with focus on what people will actually use."],
+        ["04", "Launch", "We put everything online and make sure it works properly on desktop and mobile."],
+        ["05", "Stay close", "After launch, we remain available for improvements, changes and support."],
       ],
     },
     tech: { eyebrow: "Technology", title: "The right tools for each project." },
@@ -448,7 +339,7 @@ export const copy = {
     },
     footer: {
       description:
-        "Websites and custom software for businesses that want to sell, grow and work better.",
+        "Websites, applications and custom software for businesses worldwide.",
       company: "Company",
       services: "Services",
       projects: "Projects",

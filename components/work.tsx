@@ -18,7 +18,7 @@ const projects = [
     url: "https://labcustomsclipper.pt",
   },
   {
-    name: "Ticket Discord Bot ",
+    name: "Ticket Discord Bot",
     image: "/work-silentra-discord-bot.png",
     url: "https://ticketbot.silentra.me/",
   },
@@ -28,6 +28,7 @@ const projects = [
     url: "https://moneyflow.silentra.me/",
   },
 ];
+
 const cardVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.98, filter: "blur(7px)" },
   visible: (i: number) => ({
@@ -38,7 +39,7 @@ const cardVariants = {
     transition: {
       duration: 0.7,
       delay: i * 0.09,
-      ease: [0.22, 1, 0.36, 1] as const,
+      ease: [0.22, 1, 1, 1] as const,
     },
   }),
 };
@@ -53,6 +54,7 @@ export function Work() {
   });
   const mediaY = useTransform(scrollYProgress, [0, 1], [30, -30]);
   const accentX = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+
   return (
     <section
       id="work"
@@ -114,28 +116,24 @@ export function Work() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               whileHover={{ y: -6 }}
-              className="group relative flex min-h-[420px] flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition-all duration-500 hover:border-white/[0.14] hover:bg-white/[0.04] hover:shadow-[0_24px_80px_rgba(0,0,0,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 sm:p-5"
+              className="group relative flex min-h-[420px] flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition-all duration-500 hover:border-white/[0.14] hover:bg-white/[0.04] hover:shadow-[0_24px_80px_rgba(0,0,0,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             >
               <motion.div
                 whileHover={{ scale: 1.03 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="relative min-h-[225px] overflow-hidden rounded-xl border border-white/[0.06] bg-[#090909] sm:min-h-[250px]"
               >
-                {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={project.name}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-end bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_42%),linear-gradient(135deg,#151515,#070707)] p-6">
-                    <span className="text-[11px] uppercase tracking-[0.18em] text-[#555]">
-                      {locale === "pt" ? "Ver projeto" : "View project"}
-                    </span>
-                  </div>
-                )}
+                <Image
+                  src={project.image}
+                  alt={
+                    locale === "pt"
+                      ? `Imagem do projeto ${project.name}`
+                      : `Preview image of the ${project.name} project`
+                  }
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent" />
                 <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/55 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-[#d1d1d1] backdrop-blur">
                   {t.categories[i]}

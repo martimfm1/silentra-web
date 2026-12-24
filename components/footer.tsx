@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { copy, useI18n } from "@/components/i18n";
 
 const instagramUrl = "https://www.instagram.com/silentra.barbers/";
+
 function InstagramIcon({ size = 15 }: { size?: number }) {
   return (
     <svg
@@ -32,30 +34,30 @@ export function Footer() {
     {
       category: t.company,
       items: [
-        [locale === "pt" ? "Início" : "Home", "#home"],
-        [locale === "pt" ? "Serviços" : "Services", "#services"],
-        [locale === "pt" ? "Projetos" : "Work", "#work"],
-        [t.contact, "#contact"],
+        [locale === "pt" ? "Início" : "Home", "/"],
+        [locale === "pt" ? "Serviços" : "Services", "/servicos"],
+        [locale === "pt" ? "Projetos" : "Work", "/#work"],
+        [t.contact, "/#contact"],
       ],
     },
     {
       category: t.services,
       items: [
-        ["Websites", "#services"],
-        [locale === "pt" ? "Landing pages" : "Landing pages", "#services"],
-        ["Web apps", "#services"],
-        [
-          locale === "pt" ? "Software à medida" : "Custom software",
-          "#services",
-        ],
+        ["Websites", "/servicos/websites"],
+        ["Landing pages", "/servicos/landing-pages"],
+        ["Web apps", "/servicos/aplicacoes-web"],
+        ["SaaS", "/servicos/saas"],
+        [locale === "pt" ? "Automações e bots" : "Automation & bots", "/servicos/automacoes-e-bots"],
+        [locale === "pt" ? "Software à medida" : "Custom software", "/servicos/software-a-medida"],
       ],
     },
     {
       category: t.projects,
       items: [
-        ["Silentra for Barbers", "#work"],
-        ["Lab Customs", "#work"],
-        ["MoneyFlow", "#work"],
+        ["Silentra for Barbers", "https://barbers.silentra.me/"],
+        ["Lab Customs Clipper", "https://labcustomsclipper.pt"],
+        ["Ticket Discord Bot", "https://ticketbot.silentra.me/"],
+        ["MoneyFlow", "https://moneyflow.silentra.me/"],
       ],
     },
     {
@@ -78,14 +80,6 @@ export function Footer() {
     },
   ];
 
-  const handleNav = (href: string) => {
-    if (href.startsWith("#")) {
-      document
-        .querySelector(href)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <footer
       className="relative border-t border-white/[0.06] bg-white/[0.015]"
@@ -98,15 +92,11 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_repeat(5,minmax(0,1fr))] lg:gap-7">
           <div className="flex flex-col gap-5">
-            <a
-              href="#home"
-              onClick={(event) => {
-                event.preventDefault();
-                handleNav("#home");
-              }}
+            <Link
+              href="/"
               className="inline-flex w-fit items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             >
-              <div className="relative h-7 w-7 overflow-hidden rounded-md">
+              <span className="relative h-7 w-7 overflow-hidden rounded-md">
                 <Image
                   src="/silentra-logo.png"
                   alt="Silentra"
@@ -114,11 +104,11 @@ export function Footer() {
                   className="object-cover"
                   sizes="28px"
                 />
-              </div>
+              </span>
               <span className="text-sm font-semibold tracking-wide text-white">
                 Silentra
               </span>
-            </a>
+            </Link>
             <p className="max-w-sm text-sm leading-6 text-[#777]">
               {t.description}
             </p>
@@ -143,26 +133,31 @@ export function Footer() {
                 {category}
               </h3>
               <ul className="flex flex-col gap-3" role="list">
-                {items.map(([label, href]) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target={href.startsWith("https://") ? "_blank" : undefined}
-                      rel={href.startsWith("https://") ? "noreferrer" : undefined}
-                      onClick={
-                        href.startsWith("#")
-                          ? (event) => {
-                              event.preventDefault();
-                              handleNav(href);
-                            }
-                          : undefined
-                      }
-                      className="break-words text-sm text-[#777] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
+                {items.map(([label, href]) => {
+                  const isExternal = href.startsWith("https://");
+                  const isInternal = href.startsWith("/");
+                  return (
+                    <li key={label}>
+                      {isInternal ? (
+                        <Link
+                          href={href}
+                          className="break-words text-sm text-[#777] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                        >
+                          {label}
+                        </Link>
+                      ) : (
+                        <a
+                          href={href}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noreferrer" : undefined}
+                          className="break-words text-sm text-[#777] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                        >
+                          {label}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
