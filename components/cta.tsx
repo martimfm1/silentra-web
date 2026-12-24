@@ -2,30 +2,12 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { copy, useI18n } from "@/components/i18n";
 
-const email = "mailto:silentra.contact@gmail.com";
-const instagram = "https://www.instagram.com/silentra.dev/";
-function InstagramIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
+const whatsapp = "https://wa.me/351965671355";
+const phone = "tel:+351965671355";
+const email = "mailto:support@silentra.me";
 
 export function CTA() {
   const { locale } = useI18n();
@@ -42,6 +24,7 @@ export function CTA() {
     [0.85, 1.1, 0.9],
   );
   const glowX = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+
   return (
     <section
       id="contact"
@@ -81,6 +64,7 @@ export function CTA() {
                 {t.body}
               </p>
             </motion.div>
+
             <motion.div
               initial={{ opacity: 0, x: 22 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -89,31 +73,47 @@ export function CTA() {
               className="flex flex-col gap-3"
             >
               <a
-                href={email}
+                href={whatsapp}
+                target="_blank"
+                rel="noreferrer"
                 className="group inline-flex min-h-12 items-center justify-between gap-4 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Mail size={16} aria-hidden="true" />
-                  {t.email}
+                  <MessageCircle size={16} aria-hidden="true" />
+                  {t.whatsapp}
                 </span>
                 <ArrowUpRight
                   size={16}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
                 />
               </a>
               <a
-                href={instagram}
-                target="_blank"
-                rel="noreferrer"
+                href={phone}
                 className="group inline-flex min-h-12 items-center justify-between gap-4 rounded-xl border border-white/10 bg-black/20 px-5 py-3 text-sm font-medium text-white transition hover:border-white/20 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               >
                 <span className="inline-flex items-center gap-2">
-                  <InstagramIcon />
-                  {t.instagram}
+                  <Phone size={16} aria-hidden="true" />
+                  {t.call} · +351 965 671 355
                 </span>
                 <ArrowUpRight
                   size={16}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href={email}
+                className="group inline-flex min-h-12 items-center justify-between gap-4 rounded-xl border border-white/10 bg-black/20 px-5 py-3 text-sm font-medium text-white transition hover:border-white/20 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Mail size={16} aria-hidden="true" />
+                  {t.email} · support@silentra.me
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
                 />
               </a>
               <p className="pt-2 text-center text-[10px] uppercase tracking-[0.12em] text-[#555]">
