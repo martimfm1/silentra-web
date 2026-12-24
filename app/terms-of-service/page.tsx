@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import BackButton from "../../components/BackButton";
 
 export const metadata: Metadata = {
@@ -263,7 +264,7 @@ export default function TermsOfService() {
       </div>
 
       <div className="mt-8 border-t border-white/[0.07] pt-6 text-xs text-[#666]">
-        <a href="/" className="transition hover:text-white">← Voltar à Silentra</a>
+        <Link href="/" className="transition hover:text-white">← Voltar à Silentra</Link>
       </div>
     </main>
   );
