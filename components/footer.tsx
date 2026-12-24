@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { copy, useI18n } from "@/components/i18n";
 
-const instagramUrl = "https://www.instagram.com/silentra.dev/";
+const instagramUrl = "https://www.instagram.com/silentra.barbers/";
 function InstagramIcon({ size = 15 }: { size?: number }) {
   return (
     <svg
@@ -129,7 +129,7 @@ export function Footer() {
               className="group inline-flex w-fit items-center gap-2 text-sm text-[#999] transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             >
               <InstagramIcon />
-              @silentra.dev
+              @silentra.barbers
               <ArrowUpRight
                 size={14}
                 className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
