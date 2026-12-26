@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink, ImagePlus } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { copy, useI18n } from "@/components/i18n";
@@ -10,27 +10,54 @@ const projects = [
   {
     name: "Silentra for Barbers",
     image: "/work-silentra-barbers.png",
+    imageFile: null,
     url: "https://barbers.silentra.me/",
   },
   {
     name: "Lab Customs Clipper",
     image: "/work-silentra-landing-page.png",
+    imageFile: null,
     url: "https://labcustomsclipper.pt",
   },
   {
-    name: "Ticket Discord Bot",
-    image: "/work-silentra-discord-bot.png",
-    url: "https://ticketbot.silentra.me/",
+    name: "Ricardo Vicente",
+    image: null,
+    imageFile: "ricardo-vicente.webp",
+    url: "https://ricardo-vicente-portfolio.vercel.app",
+    proposal: true,
   },
   {
-    name: "MoneyFlow",
-    image: "/work-silentra-moneyflow.png",
-    url: "https://moneyflow.silentra.me/",
+    name: "Holy BarberShop",
+    image: null,
+    imageFile: "holy-barbershop.webp",
+    url: "https://holy-barbershop.vercel.app",
+    proposal: true,
+  },
+  {
+    name: "JB Studio Capilar",
+    image: null,
+    imageFile: "jb-studio-capilar.webp",
+    url: "https://jb-studio-capilar.vercel.app",
+    proposal: true,
+  },
+  {
+    name: "Andreia Barroqueiro",
+    image: null,
+    imageFile: "andreia-barroqueiro.webp",
+    url: "https://andreia-barroqueiro.vercel.app",
+    proposal: true,
+  },
+  {
+    name: "Cortes Belverde",
+    image: null,
+    imageFile: "belverde-barbershop.webp",
+    url: "https://belverde-barbershop.vercel.app",
+    proposal: true,
   },
 ];
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.98, filter: "blur(7px)" },
+  hidden: { opacity:  0, y: 30, scale: 0.98, filter: "blur(7px)" },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
@@ -38,7 +65,7 @@ const cardVariants = {
     filter: "blur(0px)",
     transition: {
       duration: 0.7,
-      delay: i * 0.09,
+      delay: Math.min(i, 4) * 0.07,
       ease: [0.22, 1, 1, 1] as const,
     },
   }),
@@ -114,26 +141,38 @@ export function Work() {
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.12 }}
               whileHover={{ y: -6 }}
               className="group relative flex min-h-[420px] flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 transition-all duration-500 hover:border-white/[0.14] hover:bg-white/[0.04] hover:shadow-[0_24px_80px_rgba(0,0,0,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             >
               <motion.div
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.025 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="relative aspect-[1900/983] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#090909]"
               >
-                <Image
-                  src={project.image}
-                  alt={
-                    locale === "pt"
-                      ? `Imagem do projeto ${project.name}`
-                      : `Preview image of the ${project.name} project`
-                  }
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={
+                      locale === "pt"
+                        ? `Imagem do projeto ${project.name}`
+                        : `Preview image of the ${project.name} project`
+                    }
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 border border-dashed border-white/[0.12] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.035),transparent_68%)] px-6 text-center">
+                    <ImagePlus size={22} strokeWidth={1.4} className="text-[#777]" />
+                    <span className="text-xs text-[#8a8a8a]">
+                      {locale === "pt" ? "Imagem do projeto" : "Project image"}
+                    </span>
+                    <code className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1.5 text-[10px] text-[#b0b0b0]">
+                      /projects/{project.imageFile}
+                    </code>
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent" />
                 <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/55 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-[#d1d1d1] backdrop-blur">
                   {t.categories[i]}
@@ -146,9 +185,16 @@ export function Work() {
                 </span>
               </motion.div>
               <div className="flex flex-1 flex-col gap-4 px-1 pb-1 pt-5">
-                <h3 className="text-lg font-semibold tracking-[-0.02em] text-white">
-                  {project.name}
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-white">
+                    {project.name}
+                  </h3>
+                  {project.proposal && (
+                    <span className="rounded-full border border-[#d6b77a]/20 bg-[#d6b77a]/[0.08] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.1em] text-[#d6b77a]">
+                      {t.proposal}
+                    </span>
+                  )}
+                </div>
                 <p className="max-w-xl text-sm leading-6 text-[#808080]">
                   {t.descriptions[i]}
                 </p>
