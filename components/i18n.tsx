@@ -136,7 +136,7 @@ export const copy = {
       ),
       body: "Websites e produtos digitais pensados para responder a objetivos concretos, com uma experiência cuidada em qualquer ecrã.",
       more: "Ver mais no GitHub",
-      proposal: "Proposta de apresentação",
+      proposal: "Proposta não aprovada",
       categories: [
         "Plataforma SaaS",
         "Website de produto",
@@ -281,7 +281,7 @@ export const copy = {
       ),
       body: "Websites and digital products designed around clear goals, with a considered experience on every screen.",
       more: "See more on GitHub",
-      proposal: "Presentation concept",
+      proposal: "Unapproved concept",
       categories: [
         "SaaS platform",
         "Product website",
