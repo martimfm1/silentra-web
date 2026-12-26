@@ -36,7 +36,7 @@ export function Footer() {
       items: [
         [locale === "pt" ? "Início" : "Home", "/"],
         [locale === "pt" ? "Serviços" : "Services", "/servicos"],
-        [locale === "pt" ? "Projetos" : "Work", "/#work"],
+        [locale === "pt" ? "Projetos" : "Work", "/projects"],
         [t.contact, "/#contact"],
       ],
     },
@@ -54,10 +54,14 @@ export function Footer() {
     {
       category: t.projects,
       items: [
-        ["Silentra for Barbers", "https://barbers.silentra.me/"],
-        ["Lab Customs Clipper", "https://labcustomsclipper.pt"],
-        ["Ticket Discord Bot", "https://ticketbot.silentra.me/"],
-        ["MoneyFlow", "https://moneyflow.silentra.me/"],
+        ["Todos os projetos", "/projects"],
+        ["Silentra for Barbers", "/projects/silentra-for-barbers"],
+        ["Lab Customs Clipper", "/projects/lab-customs-clipper"],
+        ["Ricardo Vicente", "/projects/ricardo-vicente"],
+        ["Holy BarberShop", "/projects/holy-barbershop"],
+        ["JB Studio Capilar", "/projects/jb-studio-capilar"],
+        ["Andreia Barroqueiro", "/projects/andreia-barroqueiro"],
+        ["Cortes Belverde", "/projects/cortes-belverde"],
       ],
     },
     {

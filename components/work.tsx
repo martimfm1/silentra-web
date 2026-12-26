@@ -9,18 +9,21 @@ import { copy, useI18n } from "@/components/i18n";
 const projects = [
   {
     name: "Silentra for Barbers",
+    slug: "silentra-for-barbers",
     image: "/work-silentra-barbers.png",
     imageFile: null,
     url: "https://barbers.silentra.me/",
   },
   {
     name: "Lab Customs Clipper",
+    slug: "lab-customs-clipper",
     image: "/work-silentra-landing-page.png",
     imageFile: null,
     url: "https://labcustomsclipper.pt",
   },
   {
     name: "Ricardo Vicente",
+    slug: "ricardo-vicente",
     image: null,
     imageFile: "ricardo-vicente.webp",
     url: "https://ricardo-vicente-portfolio.vercel.app",
@@ -28,6 +31,7 @@ const projects = [
   },
   {
     name: "Holy BarberShop",
+    slug: "holy-barbershop",
     image: null,
     imageFile: "holy-barbershop.webp",
     url: "https://holy-barbershop.vercel.app",
@@ -35,6 +39,7 @@ const projects = [
   },
   {
     name: "JB Studio Capilar",
+    slug: "jb-studio-capilar",
     image: null,
     imageFile: "jb-studio-capilar.webp",
     url: "https://jb-studio-capilar.vercel.app",
@@ -42,6 +47,7 @@ const projects = [
   },
   {
     name: "Andreia Barroqueiro",
+    slug: "andreia-barroqueiro",
     image: null,
     imageFile: "andreia-barroqueiro.webp",
     url: "https://andreia-barroqueiro.vercel.app",
@@ -49,6 +55,7 @@ const projects = [
   },
   {
     name: "Cortes Belverde",
+    slug: "cortes-belverde",
     image: null,
     imageFile: "belverde-barbershop.webp",
     url: "https://belverde-barbershop.vercel.app",
@@ -118,12 +125,12 @@ export function Work() {
             </p>
           </div>
           <a
-            href="https://github.com/martimfm1"
+            href="/projects"
             target="_blank"
             rel="noreferrer"
             className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-[#a5a5a5] transition hover:text-white"
           >
-            {t.more}
+            {locale === "pt" ? "Explorar todos os projetos" : "Explore all projects"}
             <ArrowUpRight
               size={15}
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -134,9 +141,7 @@ export function Work() {
           {projects.map((project, i) => (
             <motion.a
               key={project.name}
-              href={project.url}
-              target="_blank"
-              rel="noreferrer"
+              href={`/projects/${project.slug}`}
               custom={i}
               variants={cardVariants}
               initial="hidden"
