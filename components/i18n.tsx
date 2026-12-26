@@ -92,7 +92,7 @@ export const copy = {
       about: "Sobre",
       contact: "Contacto",
       talk: "Falar connosco",
-      instagram: "Instagram @silentra.barbers",
+      instagram: "Instagram @silentra.me",
     },
     hero: {
       badge: "Websites · Apps · SaaS · Automação",
@@ -105,7 +105,7 @@ export const copy = {
       ),
       body: "Criamos websites, landing pages, aplicações web, SaaS e automações para negócios em qualquer parte do mundo. Projetos a partir de 75 €, com prazo típico de 3 dias — ajustado à complexidade.",
       contact: "Falar sobre o meu projeto",
-      instagram: "Instagram @silentra.barbers",
+      instagram: "Instagram @silentra.me",
       stats: [
         ["100%", "feito à medida"],
         ["Mobile", "desde o início"],
@@ -237,7 +237,7 @@ export const copy = {
       about: "About",
       contact: "Contact",
       talk: "Let's talk",
-      instagram: "Instagram @silentra.barbers",
+      instagram: "Instagram @silentra.me",
     },
     hero: {
       badge: "Websites · Apps · SaaS · Automation",
@@ -250,7 +250,7 @@ export const copy = {
       ),
       body: "We build websites, landing pages, web apps, SaaS products and automations for businesses worldwide. Projects start at €75, with a typical 3-day timeframe depending on complexity.",
       contact: "Talk about my project",
-      instagram: "Instagram @silentra.barbers",
+      instagram: "Instagram @silentra.me",
       stats: [
         ["100%", "made to fit"],
         ["Mobile", "from day one"],
