@@ -131,28 +131,38 @@ export const copy = {
       eyebrow: "Projetos selecionados",
       title: (
         <>
-          Sites que as pessoas <span>usam de verdade.</span>
+          Trabalho feito para <span>negócios reais.</span>
         </>
       ),
-      body: "Projetos reais feitos para ter bom aspeto, funcionar bem no telemóvel e tornar o próximo passo óbvio.",
+      body: "Websites e produtos digitais pensados para responder a objetivos concretos, com uma experiência cuidada em qualquer ecrã.",
       more: "Ver mais no GitHub",
+      proposal: "Proposta não aprovada",
       categories: [
         "Plataforma SaaS",
-        "Landing page",
-        "Bot Discord",
-        "Web app",
+        "Website de produto",
+        "Portefólio profissional",
+        "Website de barbearia",
+        "Website de salão",
+        "Website de cabeleireiro",
+        "Website de barbearia",
       ],
       descriptions: [
-        "Plataforma SaaS completa para gestão de barbearias, desenvolvida para centralizar marcações, clientes, equipa e operação num único sistema. Inclui reservas online, agenda e disponibilidade, gestão de clientes, fidelização, automações, analytics e ferramentas de crescimento, com uma experiência simples para o cliente e controlo total para a barbearia.",
-        "Website focado num negócio real, pensado para explicar rapidamente o serviço e transformar visitas em contactos.",
-        "Bot de tickets para Discord, desenvolvido para organizar pedidos de suporte e facilitar a gestão de tickets dentro de um servidor.",
-        "Produto de gestão financeira pessoal com dashboard, despesas recorrentes, objetivos e organização do dinheiro do dia a dia.",
+        "Plataforma SaaS para gestão de barbearias, criada para reunir marcações, clientes, equipa e operação num único espaço. Inclui reservas online, agenda, gestão de clientes, fidelização, automações e ferramentas de análise.",
+        "Website de apresentação para uma marca especializada em produtos e serviços de grooming, com foco na identidade da marca, clareza da oferta e contacto.",
+        "Portefólio digital com uma apresentação cinematográfica, galeria interativa e navegação visual para dar destaque ao percurso e ao trabalho de Ricardo Vicente.",
+        "Website para uma barbearia em Aveiro, com apresentação da equipa, serviços, preços, horários e acesso direto à marcação online.",
+        "Website para o JB Studio Capilar, com duas localizações — Alcabideche e Sintra — e encaminhamento para a marcação na loja escolhida.",
+        "Website institucional para um negócio de cabeleireiro e estética, organizado para apresentar serviços, equipa, trabalhos e informações essenciais.",
+        "Website para a Cortes Belverde, pensado para apresentar a barbearia, os serviços, os preços e facilitar o contacto e a marcação.",
       ],
       tags: [
-        ["Next.js", "UX/UI", "Conversão", "SEO"],
-        ["Next.js", "Motion", "SEO", "UX/UI", "Landing Page"],
-        ["Discord.js", "Bot", "Ticket System", "Automação"],
-        ["Next.js", "TypeScript", "Supabase", "Web App", "Gestão Financeira"],
+        ["Next.js", "UX/UI", "Reservas", "SaaS"],
+        ["Next.js", "Identidade", "Landing page", "SEO"],
+        ["Next.js", "GSAP", "Portefólio", "Experiência 3D"],
+        ["Next.js", "Barbearia", "Marcações", "SEO"],
+        ["Next.js", "Fresha", "Duas localizações", "SEO"],
+        ["Next.js", "Cabeleireiro", "Estética", "SEO"],
+        ["Next.js", "Barbearia", "Mobile-first", "SEO"],
       ],
     },
     why: {
@@ -266,28 +276,38 @@ export const copy = {
       eyebrow: "Selected work",
       title: (
         <>
-          Sites people <span>actually use.</span>
+          Built for <span>real businesses.</span>
         </>
       ),
-      body: "Real projects built to look right, work well on mobile and make the next step obvious.",
+      body: "Websites and digital products designed around clear goals, with a considered experience on every screen.",
       more: "See more on GitHub",
+      proposal: "Unapproved concept",
       categories: [
         "SaaS platform",
-        "Landing page",
-        "Discord bot",
-        "Web app",
+        "Product website",
+        "Professional portfolio",
+        "Barbershop website",
+        "Salon website",
+        "Hair & beauty website",
+        "Barbershop website",
       ],
       descriptions: [
-        "A SaaS platform for barbershop management, built to centralize appointments, clients, staff and daily operations. It includes online booking, scheduling, availability, client management, loyalty features, automations and analytics.",
-        "A focused website for a real business, designed to explain the service quickly and turn visits into enquiries.",
-        "A Discord ticket bot designed to organize support requests and make ticket management easier inside a server.",
-        "A personal finance product with a dashboard, recurring expenses, goals and tools to organize everyday money.",
+        "A SaaS platform for barbershop management, bringing bookings, clients, staff and daily operations together. Includes online booking, scheduling, client management, loyalty features, automations and analytics.",
+        "A presentation website for a brand focused on grooming products and services, built around brand identity, a clear offer and easy contact.",
+        "A digital portfolio with a cinematic introduction, interactive gallery and visual navigation to showcase Ricardo Vicente's background and work.",
+        "A website for a barbershop in Aveiro, presenting its team, services, prices and opening hours, with a direct path to online booking.",
+        "A website for JB Studio Capilar, covering two locations — Alcabideche and Sintra — and directing visitors to book at their chosen shop.",
+        "An institutional website for a hair and beauty business, structured to present services, team, work and essential information.",
+        "A website for Cortes Belverde, designed to present the barbershop, its services and prices, while making contact and booking easier.",
       ],
       tags: [
-        ["Next.js", "UX/UI", "Conversion", "SEO"],
-        ["Next.js", "Motion", "SEO", "UX/UI", "Landing Page"],
-        ["Discord.js", "Bot", "Ticket System", "Automation"],
-        ["Next.js", "TypeScript", "Supabase", "Web App", "Personal Finance"],
+        ["Next.js", "UX/UI", "Bookings", "SaaS"],
+        ["Next.js", "Branding", "Landing page", "SEO"],
+        ["Next.js", "GSAP", "Portfolio", "3D experience"],
+        ["Next.js", "Barbershop", "Bookings", "SEO"],
+        ["Next.js", "Fresha", "Two locations", "SEO"],
+        ["Next.js", "Hair salon", "Beauty", "SEO"],
+        ["Next.js", "Barbershop", "Mobile-first", "SEO"],
       ],
     },
     why: {
